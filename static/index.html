@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baszku · Learn the language of Zilatra</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=PT+Sans:ital,wght@0,400;0,700;1,400&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/">
+      <img src="/static/img/star.svg" alt="">
+      <span>
+        <span class="brand-title">BASZKU</span><br>
+        <span class="brand-sub">BASZKUYA HADIM · ZILASA</span>
+      </span>
+    </a>
+    <nav class="nav hidden" id="nav">
+      <a href="#/" data-nav="map">Plan</a>
+      <a href="#/dictionary" data-nav="dictionary">Dictionary</a>
+      <a href="#/league" data-nav="league">Honour Board</a>
+      <a href="#/admin" data-nav="admin" class="hidden" id="nav-admin">Admin</a>
+    </nav>
+    <div class="chips hidden" id="chips"></div>
+  </header>
+  <div class="draft-banner hidden" id="draft-banner"><span>DRAFT COURSE: lessons are being written and checked</span></div>
+  <main id="view"><p class="center" style="color:#ccc">Loading…</p></main>
+  <footer>
+    Grammar adapted from the <a href="https://stoneworksmc.fandom.com/wiki/Baszku_language">Stoneworks MC Wiki</a>
+    (CC-BY-SA) · Lexicon <span id="lexicon-version">?</span> · <span id="revision"></span>
+  </footer>
+</body>
+</html>

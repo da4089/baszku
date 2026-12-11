@@ -1,0 +1,6 @@
+{
+  "_comment": "Exceptions to the rules in server/baszku.py. verbs: infinitive -> {tense: {1sg..3pl: form}}; a missing tense is built from the present with k(a)-/m(a)-. plurals: noun -> plural. adjectives: word -> its -ya adjective.",
+  "verbs": {},
+  "plurals": {},
+  "adjectives": {}
+}

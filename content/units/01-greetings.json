@@ -1,0 +1,73 @@
+{
+  "id": "u01",
+  "title": "Greetings",
+  "bz_title": "Tala!",
+  "description": "Say hello, thank people and ask how they are.",
+  "grammar": "01-greetings.md",
+  "lessons": [
+    {
+      "id": "u01l1",
+      "title": "Hello and thanks",
+      "words": ["tala.phr", "p.tuyale", "p.uza_czu", "laqe_kaqal.phr", "eyi.phr", "fa_laqe_kaqal.phr"],
+      "sentences": [
+        {"bz": "Tala!", "en": "[Hello|Hi|Hey]!"},
+        {"bz": "Tuyale!", "en": "[Goodbye|Farewell|Bye]!"},
+        {"bz": "Uza czu!", "en": "[Thank you|Thanks]!"},
+        {"bz": "Laqe kaqal.", "en": "You're welcome."},
+        {"bz": "Eyi!", "en": "Sorry!"},
+        {"bz": "Tala, uza czu!", "en": "[Hello|Hi], [thank you|thanks]!"},
+        {"bz": "Eyi, tuyale!", "en": "Sorry, [goodbye|bye]!"}
+      ]
+    },
+    {
+      "id": "u01l2",
+      "title": "Good day, good night",
+      "words": ["p.yajid_aja", "p.yajid_kabaqi", "ahu_taj.phr", "yajid.adj", "aja.n", "kabaqi.n"],
+      "sentences": [
+        {"bz": "Yajid aja!", "en": "[Good day|Good afternoon]!"},
+        {"bz": "Yajid kabaqi!", "en": "Good night!"},
+        {"bz": "Tala, ahu taj?", "en": "[Hello|Hi|Hey], what's up?"},
+        {"bz": "Yajid aja, tuyale!", "en": "Good day, [goodbye|bye]!"},
+        {"bz": "Uza czu, yajid kabaqi!", "en": "[Thank you|Thanks], good night!"}
+      ]
+    },
+    {
+      "id": "u01l3",
+      "title": "How are you?",
+      "words": ["heba.q", "nin.v", "safadal.adj"],
+      "sentences": [
+        {"bz": "Heba niz?", "en": "How are you?"},
+        {"bz": "Ni yajid.", "en": "I am [well|good|fine]."},
+        {"bz": "Ni safadal.", "en": "I am [bad|not well]."},
+        {"bz": "Yu ni muluya.", "en": "I am so-so.", "en_alt": ["I am not dead.", "I am so so."]},
+        {"bz": "Tala! Heba niz?", "en": "[Hello|Hi]! How are you?"},
+        {"bz": "Ni yajid, uza czu.", "en": "I am [well|good|fine], [thank you|thanks]."}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "How do you say \"I am bad\"?",
+         "options": ["Ni safadal.", "Ni yajid.", "Heba niz?"], "answer": 0},
+        {"type": "choice", "prompt": "\"Yu ni muluya\" means \"I am so-so\". What does it say literally?",
+         "options": ["I am not dead.", "I am not tired.", "I am not here."], "answer": 0,
+         "options_lang": "en", "explain": "muluya means dead: so-so is \"not dead\"."}
+      ]
+    },
+    {
+      "id": "u01l4",
+      "title": "Do you speak Baszku?",
+      "words": ["suzin.v", "baszku.n", "yu.adj", "he.q", "kreqan.v", "p.suziz_tate"],
+      "sentences": [
+        {"bz": "Suzi Baszku.", "en": "I speak Baszku."},
+        {"bz": "Yu suzi Baszku.", "en": "I do not speak Baszku."},
+        {"bz": "He?", "en": "What?"},
+        {"bz": "Suziz tate?", "en": "Pardon?", "en_alt": ["Excuse me?", "Sorry?"]},
+        {"bz": "He kreqaz?", "en": "What do you need?"},
+        {"bz": "Eyi, yu suzi Baszku.", "en": "Sorry, I do not speak Baszku."}
+      ],
+      "exercises": [
+        {"type": "fill", "bz": "Yu ___ Baszku.", "en": "I do not speak Baszku.",
+         "options": ["suzi", "suziz", "suzu"], "answer": 0,
+         "explain": "suzin (to speak) → suzi (I speak). Yu before the verb negates it."}
+      ]
+    }
+  ]
+}

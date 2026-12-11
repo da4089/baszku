@@ -1,0 +1,35 @@
+# Baszku learning site. Installed by `make deploy-setup`.
+[Unit]
+Description=Baszku language-learning site
+After=network.target
+
+[Service]
+Type=simple
+User=baszku
+Group=baszku
+WorkingDirectory=/site/baszku
+ExecStart=/site/baszku/.venv/bin/python -m server --host 127.0.0.1 --port 8080
+Environment=BASZKU_DB=/var/lib/baszku/baszku.db
+Environment=BASZKU_TZ=Australia/Sydney
+Environment=BASZKU_SECURE=1
+Environment=PYTHONUNBUFFERED=1
+StateDirectory=baszku
+StateDirectoryMode=0750
+UMask=0077
+Restart=on-failure
+RestartSec=3
+
+# Hardening: the app only needs to read /site/baszku and write /var/lib/baszku.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

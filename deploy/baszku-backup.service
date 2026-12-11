@@ -1,0 +1,19 @@
+# Nightly database backup, run by baszku-backup.timer. Installed by `make deploy-setup`.
+[Unit]
+Description=Back up the Baszku database
+
+[Service]
+Type=oneshot
+User=baszku
+Group=baszku
+WorkingDirectory=/site/baszku
+ExecStart=/site/baszku/.venv/bin/python -m server.backup
+Environment=BASZKU_DB=/var/lib/baszku/baszku.db
+Environment=BASZKU_BACKUP_DIR=/var/lib/baszku/backups
+Environment=BASZKU_BACKUP_KEEP_DAYS=14
+StateDirectory=baszku
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

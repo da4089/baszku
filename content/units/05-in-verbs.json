@@ -1,0 +1,65 @@
+{
+  "id": "u05",
+  "title": "Verbs in -in",
+  "bz_title": "Hi, suzi, curani",
+  "description": "Eat, read, write and speak: the present tense of -in verbs.",
+  "grammar": "05-in-verbs.md",
+  "lessons": [
+    {
+      "id": "u05l1",
+      "title": "Eat",
+      "words": ["hin.v", "hab.n", "daqitek.n", "kiszas.n"],
+      "sentences": [
+        {"bz": "La hi a-baj.", "en": "I eat the bread."},
+        {"bz": "Czu hiz a-hab.", "en": "You eat the meat."},
+        {"bz": "A-meya hu a-daqitek.", "en": "The child eats the apple."},
+        {"bz": "Laku hisa vu-kiszas.", "en": "We eat some food."},
+        {"bz": "U-szaliku hus a-hab.", "en": "The dogs eat the meat."},
+        {"bz": "La yu hi a-hab.", "en": "I do not eat the meat."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["hin.v"], "tenses": ["present"], "count": 4}
+      ]
+    },
+    {
+      "id": "u05l2",
+      "title": "Read, write, speak",
+      "words": ["curanin.v", "faladin.v", "hadim.n"],
+      "sentences": [
+        {"bz": "La curani va-hel.", "en": "I read a book."},
+        {"bz": "Czu faladiz va-hel.", "en": "You write a book."},
+        {"bz": "Huku suzus Baszku.", "en": "They speak Baszku."},
+        {"bz": "Laku curanisa a-hel.", "en": "We read the book."},
+        {"bz": "Czuku suzisz Baszku.", "en": "[Y'all|You all|You] speak Baszku."},
+        {"bz": "A-meya faladu va-hel.", "en": "The child writes a book."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["curanin.v", "faladin.v"], "tenses": ["present"], "count": 4}
+      ]
+    },
+    {
+      "id": "u05l3",
+      "title": "Both kinds of verbs",
+      "words": ["eqan.v", "ul.prep"],
+      "sentences": [
+        {"bz": "La eqa a-tara.", "en": "I hear the woman."},
+        {"bz": "Hu hu a-baj.", "en": "[She eats|He eats|It eats|They eat] the bread."},
+        {"bz": "Laku laszasa ul huku galus.", "en": "We work and they sleep."},
+        {"bz": "A-qabus qabu a-den.", "en": "The wolf drinks the water."},
+        {"bz": "Czu eqaz u-szaliku.", "en": "You hear the dogs."},
+        {"bz": "La suzi ul la curani Baszku.", "en": "I speak and I read Baszku."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["hin.v", "laszan.v", "suzin.v", "daman.v"], "tenses": ["present"], "count": 5}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "In \"Hu hu a-baj\", which hu is the verb?",
+         "options": ["the second", "the first"], "answer": 0, "options_lang": "en",
+         "explain": "Baszku is subject–verb–object: hu (they, sg.) + hu (eats, from hin) + a-baj (the bread)."},
+        {"type": "fill", "bz": "Laku ___ Baszku.", "en": "We speak Baszku.",
+         "options": ["suzisa", "suzasa", "suzus"], "answer": 0,
+         "explain": "-in verbs take -isa for \"we\"; -an verbs take -asa."}
+      ]
+    }
+  ]
+}

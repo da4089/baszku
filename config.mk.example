@@ -1,0 +1,4 @@
+# Copy to config.mk (git-ignored) and fill in.
+DEPLOY_HOST = vps.example.org
+DEPLOY_USER = yourlogin
+# DEPLOY_DIR = /site/baszku

@@ -1,0 +1,63 @@
+{
+  "id": "u04",
+  "title": "Animals and mobs",
+  "bz_title": "Czaku",
+  "description": "Farm animals, plurals and the mobs of the night.",
+  "grammar": "04-animals.md",
+  "lessons": [
+    {
+      "id": "u04l1",
+      "title": "On the farm",
+      "words": ["szali.n", "mali.n", "ba.n", "uyin.n", "habatli.n", "baqaku.n", "usza.n"],
+      "sentences": [
+        {"bz": "A-szali galu.", "en": "The dog sleeps."},
+        {"bz": "A-mali qabu a-den.", "en": "The cat drinks the water."},
+        {"bz": "La sega a-uyin.", "en": "I see the pig."},
+        {"bz": "Czu damaz a-mali.", "en": "You love the cat."},
+        {"bz": "A-ba hu a-usza.", "en": "The sheep eats the grass."},
+        {"bz": "A-habatli nu muhis.", "en": "The cow is [big|large]."},
+        {"bz": "A-baqaku iyacu.", "en": "The chicken runs."}
+      ]
+    },
+    {
+      "id": "u04l2",
+      "title": "Many animals",
+      "words": ["u.art", "edilus.n"],
+      "sentences": [
+        {"bz": "U-szaliku iyacus.", "en": "The dogs run."},
+        {"bz": "La sega u-baku.", "en": "I see the sheep."},
+        {"bz": "U-maliku galus.", "en": "The cats sleep."},
+        {"bz": "Laku damasa u-edilusku.", "en": "We love the horses."},
+        {"bz": "Vu-uyinku hus a-baj.", "en": "Some pigs eat the bread."},
+        {"bz": "U-habatliku nus muhis.", "en": "The cows are [big|large]."}
+      ],
+      "drills": [
+        {"type": "plural", "words": ["szali.n", "mali.n", "uyin.n", "edilus.n", "hel.n", "baj.n"], "count": 4}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "What is the plural of zeqeb (shrub)?",
+         "options": ["zeqebaku", "zeqebku", "zeqebu"], "answer": 0,
+         "explain": "-aku after b or g, -u after k, -ku everywhere else."}
+      ]
+    },
+    {
+      "id": "u04l3",
+      "title": "Mobs",
+      "words": ["ajarus.n", "ajarin.v", "ham.n", "teyel.n", "yusavi.n", "akus.n", "qabus.n"],
+      "sentences": [
+        {"bz": "A-ajarus ajaru.", "en": "The creeper creeps."},
+        {"bz": "U-hamku iyacus.", "en": "The zombies run."},
+        {"bz": "La yu dama u-yusaviku.", "en": "I do not love the spiders."},
+        {"bz": "A-qabus galu.", "en": "The wolf sleeps."},
+        {"bz": "Va-teyel segu a-meya.", "en": "A skeleton sees the child."},
+        {"bz": "A-akus nu muhis.", "en": "The bear is [big|large]."}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "akan means \"to hibernate\". What does akus (bear) mean literally?",
+         "options": ["they hibernate", "the hibernation", "to hibernate"], "answer": 0,
+         "options_lang": "en",
+         "explain": "Some animal names are verbs in the they (pl.) form: akus = they hibernate; ajarus = they creep."}
+      ]
+    }
+  ]
+}

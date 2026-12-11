@@ -1,0 +1,19 @@
+{
+  "title": "Baszku for English speakers",
+  "draft": true,
+  "units": [
+    "01-greetings",
+    "02-pronouns",
+    "03-an-verbs",
+    "04-animals",
+    "05-in-verbs"
+  ],
+  "ranks": [
+    {"bz": "Zaru", "en": "Citizen"},
+    {"bz": "Laszuya", "en": "Worker"},
+    {"bz": "Qilu", "en": "Comrade"},
+    {"bz": "Saduya", "en": "Guard"},
+    {"bz": "Masali", "en": "Commissar"},
+    {"bz": "Zan", "en": "Leader"}
+  ]
+}

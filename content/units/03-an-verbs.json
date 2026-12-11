@@ -1,0 +1,63 @@
+{
+  "id": "u03",
+  "title": "Verbs in -an",
+  "bz_title": "Laszan!",
+  "description": "Work, sleep, want, love: the present tense of -an verbs.",
+  "grammar": "03-an-verbs.md",
+  "lessons": [
+    {
+      "id": "u03l1",
+      "title": "Work and sleep",
+      "words": ["laszan.v", "galan.v", "iyacan.v"],
+      "sentences": [
+        {"bz": "La lasza.", "en": "I work."},
+        {"bz": "Czu galaz.", "en": "You sleep."},
+        {"bz": "Hu iyacu.", "en": "[She runs|He runs|It runs|They run]."},
+        {"bz": "Laku laszasa.", "en": "We work."},
+        {"bz": "Huku galus.", "en": "They sleep."},
+        {"bz": "A-meya iyacu.", "en": "The child runs."},
+        {"bz": "A-tara yu galu.", "en": "The woman does not sleep."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["laszan.v", "galan.v"], "tenses": ["present"], "count": 4}
+      ]
+    },
+    {
+      "id": "u03l2",
+      "title": "Want, drink, have",
+      "words": ["dehan.v", "qaban.v", "beczan.v", "den.n", "baj.n", "hel.n", "vu.art"],
+      "sentences": [
+        {"bz": "La qaba a-den.", "en": "I drink the water."},
+        {"bz": "Czu dehaz a-baj.", "en": "You want the bread."},
+        {"bz": "Hu beczu va-hel.", "en": "[She has|He has|It has|They have] a book."},
+        {"bz": "Laku dehasa vu-baj.", "en": "We want some bread."},
+        {"bz": "Huku qabus a-den.", "en": "They drink the water."},
+        {"bz": "A-edan beczu a-hel.", "en": "The man has the book."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["dehan.v", "qaban.v"], "tenses": ["present"], "count": 3}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "qaban means \"to drink\". What else can qabus mean?",
+         "options": ["wolf", "water", "bread"], "answer": 0, "options_lang": "en",
+         "explain": "qabus is \"they drink\" and also the word for wolf. Context tells you which."}
+      ]
+    },
+    {
+      "id": "u03l3",
+      "title": "Love, see, know",
+      "words": ["daman.v", "segan.v", "nalan.v.know"],
+      "sentences": [
+        {"bz": "La dama a-meya.", "en": "I love the child."},
+        {"bz": "A-tara segu a-edan.", "en": "The woman sees the man."},
+        {"bz": "Czu nalaz a-zaru.", "en": "You know the citizen."},
+        {"bz": "Laku damasa Baszku.", "en": "We love Baszku."},
+        {"bz": "Huku segus va-qilu.", "en": "They see a comrade."},
+        {"bz": "A-meya yu nalu a-tara.", "en": "The child does not know the woman."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["daman.v", "segan.v", "nalan.v.know"], "tenses": ["present"], "count": 4}
+      ]
+    }
+  ]
+}

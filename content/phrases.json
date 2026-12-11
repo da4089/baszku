@@ -1,0 +1,9 @@
+[
+  {"id": "p.tuyale", "bz": "Tuyale", "en": ["goodbye", "farewell", "bye"], "info": "from the wiki phrasebook; not yet in the lexicon"},
+  {"id": "p.uza_czu", "bz": "Uza czu", "en": ["thank you", "thanks"], "info": "from the wiki phrasebook; not yet in the lexicon"},
+  {"id": "p.uza_del", "bz": "Uza del", "en": ["thank god"], "info": "from the wiki phrasebook; not yet in the lexicon"},
+  {"id": "p.mafyusza", "bz": "Mafyusza", "en": ["my name is"], "info": "from the wiki phrasebook; not yet in the lexicon"},
+  {"id": "p.suziz_tate", "bz": "Suziz tate", "en": ["pardon?", "pardon"], "info": "from the wiki phrasebook; not yet in the lexicon"},
+  {"id": "p.yajid_aja", "bz": "Yajid aja", "en": ["good day", "good afternoon"], "info": "literally \"good day\""},
+  {"id": "p.yajid_kabaqi", "bz": "Yajid kabaqi", "en": ["good night"], "info": "literally \"good night\""}
+]

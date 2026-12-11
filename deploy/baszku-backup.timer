@@ -1,0 +1,11 @@
+# Runs baszku-backup.service nightly. Installed by `make deploy-setup`.
+[Unit]
+Description=Nightly Baszku database backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,77 @@
+{
+  "id": "u02",
+  "title": "I, you, they",
+  "bz_title": "La, czu, hu",
+  "description": "Pronouns, the verb nin (to be), articles and saying \"not\".",
+  "grammar": "02-pronouns.md",
+  "lessons": [
+    {
+      "id": "u02l1",
+      "title": "I am, you are",
+      "words": ["la.pron", "czu.pron", "hu.pron", "nac.adj", "tasil.adj", "muhis.adj"],
+      "sentences": [
+        {"bz": "La ni nac.", "en": "I am [happy|glad]."},
+        {"bz": "Czu niz nac.", "en": "You are [happy|glad]."},
+        {"bz": "Hu nu nac.", "en": "[She is|He is|It is|They are] [happy|glad]."},
+        {"bz": "La ni tasil.", "en": "I am [small|short|little]."},
+        {"bz": "Hu nu muhis.", "en": "[He is|She is|It is|They are] [big|large]."},
+        {"bz": "Czu niz yajid.", "en": "You are good."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["nin.v"], "tenses": ["present"],
+         "persons": ["1sg", "2sg", "3sg"], "count": 3}
+      ]
+    },
+    {
+      "id": "u02l2",
+      "title": "We are, y'all are",
+      "words": ["laku.pron", "czuku.pron", "huku.pron", "aldim.adj", "ze.adj"],
+      "sentences": [
+        {"bz": "Laku nisa nac.", "en": "We are [happy|glad]."},
+        {"bz": "Czuku nisz aldim.", "en": "[Y'all|You all|You] are old."},
+        {"bz": "Huku nus ze.", "en": "They are new."},
+        {"bz": "Laku nisa yajid.", "en": "We are good."},
+        {"bz": "Huku nus safadal.", "en": "They are bad."},
+        {"bz": "Czuku nisz tasil.", "en": "[Y'all|You all|You] are [small|little]."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["nin.v"], "tenses": ["present"],
+         "persons": ["1pl", "2pl", "3pl"], "count": 3}
+      ]
+    },
+    {
+      "id": "u02l3",
+      "title": "People",
+      "words": ["edan.n", "tara.n", "meya.n", "abus.n", "qilu.n", "zaru.n", "a.art", "va.art"],
+      "sentences": [
+        {"bz": "A-tara nu nac.", "en": "The woman is [happy|glad]."},
+        {"bz": "A-edan nu aldim.", "en": "The man is old."},
+        {"bz": "A-meya nu tasil.", "en": "The child is [small|little]."},
+        {"bz": "A-qilu nu nac.", "en": "The comrade is [happy|glad]."},
+        {"bz": "Va-zaru nu yajid.", "en": "A citizen is good."},
+        {"bz": "A-abus nu muhis.", "en": "The person is [big|large]."}
+      ],
+      "exercises": [
+        {"type": "choice", "prompt": "Which article means \"a, an\"?",
+         "options": ["va-", "a-", "u-"], "answer": 0,
+         "explain": "Articles attach with a hyphen: va-tara = a woman, a-tara = the woman."}
+      ]
+    },
+    {
+      "id": "u02l4",
+      "title": "Not!",
+      "words": ["yu.adj"],
+      "sentences": [
+        {"bz": "La yu ni safadal.", "en": "I am not bad."},
+        {"bz": "Hu yu nu aldim.", "en": "[He is|She is|It is|They are] not old."},
+        {"bz": "A-meya yu nu tasil.", "en": "The child is not [small|little]."},
+        {"bz": "Laku yu nisa safadal.", "en": "We are not bad."},
+        {"bz": "Czu yu niz muluya.", "en": "You are not dead."},
+        {"bz": "A-tara yu nu aldim.", "en": "The woman is not old."}
+      ],
+      "drills": [
+        {"type": "conjugate", "verbs": ["nin.v"], "tenses": ["present"], "count": 4}
+      ]
+    }
+  ]
+}
