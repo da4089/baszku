@@ -66,3 +66,28 @@ def test_practice_session():
     sentences = CONTENT.lessons["u03l2"]["sentences"]
     ex = Builder(CONTENT, random.Random(0), course_pool(CONTENT)).practice(words, sentences)
     assert ex and all(grade(e, right_answer(e), CONTENT.analyzer).ok for e in ex)
+
+
+def test_sentences_only_credit_taught_words():
+    """'tate' must not count as ta (slow), nor 'Uza czu' as uzan (feel)."""
+    for lid in CONTENT.lesson_order:
+        taught = set(course_pool(CONTENT, lid))
+        b = Builder(CONTENT, random.Random(0), course_pool(CONTENT, lid))
+        for s in CONTENT.lessons[lid]["sentences"]:
+            assert set(b._sentence_words(s)) <= taught, (lid, s["bz"])
+
+
+def test_homonyms_and_phrases_credit_the_taught_meaning():
+    b = Builder(CONTENT, random.Random(0), course_pool(CONTENT))
+    assert b._sentence_words({"bz": "He?"}) == ["he.q"]
+    assert b._sentence_words({"bz": "Uza czu!"}) == ["p.uza_czu"]
+    assert "nalan.v.know" in b._sentence_words({"bz": "Czu nalaz a-zaru."})
+
+
+def test_match_never_repeats_a_word():
+    b = Builder(CONTENT, random.Random(0), course_pool(CONTENT))
+    words = ["he.q", "he.part", "safadal.adj", "muluya.adj", "heba.q", "nin.v"]
+    pairs = b.match([CONTENT.word(w) for w in words])["pairs"]
+    assert len(pairs) == 5
+    assert len({p[0].lower() for p in pairs}) == len({p[1].lower() for p in pairs}) == 5
+    assert b.match([CONTENT.word(w) for w in ["he.q", "he.part", "nin.v", "heba.q"]]) is None

@@ -5,6 +5,7 @@ import { h, mount, icon } from "./util.js";
 import * as views from "./views.js";
 
 const view = document.getElementById("view");
+const menuBtn = document.getElementById("menu-btn");
 export const state = { me: null, status: null };
 
 // --- header -------------------------------------------------------------
@@ -14,7 +15,10 @@ export function renderHeader() {
   document.getElementById("nav").classList.toggle("hidden", !me);
   document.getElementById("chips").classList.toggle("hidden", !me);
   document.getElementById("nav-admin").classList.toggle("hidden", !(me && me.is_admin));
+  menuBtn.classList.toggle("hidden", !me);
+  document.body.classList.toggle("signed-in", !!me);
   if (!me) return;
+  document.getElementById("nav-profile").href = `#/u/${encodeURIComponent(me.username)}`;
   const pct = Math.min(100, Math.round((me.xp_today / me.daily_goal) * 100));
   const streak = me.streak;
   mount(document.getElementById("chips"),
@@ -23,13 +27,24 @@ export function renderHeader() {
       icon("flame", "streak"), streak.days),
     h("a", { class: "chip", href: `#/u/${encodeURIComponent(me.username)}`, title: `Daily goal: ${me.xp_today}/${me.daily_goal} XP` },
       h("span", { class: "goal-ring", style: { "--p": pct } }), `${me.xp_today}/${me.daily_goal}`),
-    h("a", { class: "chip", href: "#/settings", title: "Settings" }, me.display_name));
+    h("a", { class: "chip chip-name", href: "#/settings", title: "Settings" }, me.display_name));
 }
 
 export function setMe(me) {
   state.me = me;
   renderHeader();
 }
+
+// The ☰ menu (narrow screens only; elsewhere the nav is always shown).
+function setMenu(open) {
+  document.getElementById("topbar").classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (e) => {
+  if (!menuBtn.contains(e.target)) setMenu(false);   // a menu link or anywhere else
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 function setActiveNav(name) {
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === name));
@@ -101,11 +116,12 @@ const routes = [
   [/^#\/dictionary$/, "dictionary", () => views.dictionaryView()],
   [/^#\/league$/, "league", () => views.leagueView()],
   [/^#\/u\/([^/]+)$/, "league", (u) => views.profileView(decodeURIComponent(u))],
-  [/^#\/settings$/, "", () => views.settingsView()],
+  [/^#\/settings$/, "settings", () => views.settingsView()],
   [/^#\/admin$/, "admin", () => views.adminView()],
 ];
 
 export async function route() {
+  document.body.classList.remove("in-lesson");   // set by the lesson player
   if (!state.me) {
     setActiveNav("");
     mount(view, authView());
@@ -119,7 +135,7 @@ export async function route() {
   for (const [re, nav, fn] of routes) {
     const m = hash.match(re);
     if (m) {
-      setActiveNav(nav);
+      setActiveNav(hash === document.getElementById("nav-profile").hash ? "profile" : nav);
       window.scrollTo(0, 0);
       try {
         const el = await fn(...m.slice(1));

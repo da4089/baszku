@@ -132,11 +132,11 @@ def touch_word(conn, user_id: int, word_id: str, ok: bool | None):
         (user_id, word_id, strength, int(ok is True), int(ok is False), t.isoformat(), due))
 
 
-def due_words(conn, user_id: int, limit: int = 8) -> list[str]:
+def due_words(conn, user_id: int, taught: set[str], limit: int = 8) -> list[str]:
+    """The words most in need of review, among those the user was taught."""
     rows = conn.execute("SELECT word_id FROM word_progress WHERE user_id = ? "
-                        "ORDER BY due ASC, strength ASC, last_seen ASC LIMIT ?",
-                        (user_id, limit)).fetchall()
-    return [r[0] for r in rows]
+                        "ORDER BY due ASC, strength ASC, last_seen ASC", (user_id,))
+    return [r[0] for r in rows if r[0] in taught][:limit]
 
 
 def known_words(conn, user_id: int) -> set[str]:

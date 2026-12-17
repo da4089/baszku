@@ -402,13 +402,28 @@ class Analyzer:
     def known(self, token: str) -> bool:
         return bool(self.analyze(token))
 
-    def lemma_ids(self, sentence: str) -> list[str]:
-        """Lexicon ids of the first analysis of every word in a sentence."""
-        ids = []
-        for tok in tokenize(sentence):
-            for a in self.analyze(tok)[:1]:
-                if a.lemma_id and a.lemma_id not in ids:
-                    ids.append(a.lemma_id)
+    def lemma_ids(self, sentence: str, allowed: set[str] | None = None) -> list[str]:
+        """Lexicon ids of the phrases and words in a sentence.
+
+        Many forms are ambiguous (he = "what" or "to"), so `allowed` limits
+        the result to those ids: a word counts as its first allowed meaning,
+        or not at all."""
+        def ok(i):
+            return i is not None and (allowed is None or i in allowed)
+
+        tokens, ids, i = tokenize(sentence), [], 0
+        while i < len(tokens):
+            found, step = None, 1
+            for n in (4, 3, 2):
+                key = tuple(t.lower() for t in tokens[i:i + n])
+                if len(key) == n and key in self.phrases and ok(self.phrases[key]["id"]):
+                    found, step = self.phrases[key]["id"], n
+                    break
+            else:
+                found = next((a.lemma_id for a in self.analyze(tokens[i]) if ok(a.lemma_id)), None)
+            if found and found not in ids:
+                ids.append(found)
+            i += step
         return ids
 
     def gloss_segments(self, sentence: str) -> list[dict]:

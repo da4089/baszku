@@ -86,7 +86,7 @@ h1, h2, h3 { font-family: var(--font-poster); font-weight: normal; letter-spacin
   text-decoration: none;
 }
 .chip img { width: 18px; height: 18px; }
-.chip.cold img { filter: grayscale(1) brightness(.7); }
+.cold img { filter: grayscale(1) brightness(.7); }
 .goal-ring { width: 22px; height: 22px; border-radius: 50%;
   background: conic-gradient(var(--ok-light) calc(var(--p) * 1%), #333 0); border: 2px solid #000; }
 
@@ -94,8 +94,9 @@ h1, h2, h3 { font-family: var(--font-poster); font-weight: normal; letter-spacin
   background: repeating-linear-gradient(-45deg, var(--gold) 0 14px, var(--ink) 14px 28px);
   padding: 4px 0;
 }
-.draft-banner span { display: block; background: var(--gold); text-align: center;
+.draft-banner > span { display: block; background: var(--gold); text-align: center;
   font-family: var(--font-pixel); padding: .2rem; }
+.draft-banner b { font-weight: normal; }
 
 main { max-width: 980px; margin: 1.5rem auto 4rem; padding: 0 1rem; }
 footer { text-align: center; color: #aaa; font-size: .8rem; padding: 1rem 1rem 2rem; }
@@ -287,6 +288,7 @@ label { font-family: var(--font-pixel); display: block; margin: .8rem 0 .3rem; }
 .board tr.promote td:first-child { box-shadow: inset 6px 0 0 var(--gold); }
 .board .pos { font-family: var(--font-poster); font-size: 1.3rem; width: 3rem; }
 .rank-badge { font-family: var(--font-pixel); font-size: .8rem; background: var(--ink); color: var(--gold); padding: .1rem .45rem; border: 2px solid var(--gold); white-space: nowrap; }
+.streak { display: inline-flex; gap: .3rem; flex-wrap: nowrap; }
 .ranks { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; }
 
 /* --- Profile ------------------------------------------------------------------ */
@@ -309,13 +311,79 @@ label { font-family: var(--font-pixel); display: block; margin: .8rem 0 .3rem; }
 .lint li { font-family: monospace; font-size: .85rem; }
 .invite { font-family: var(--font-pixel); font-size: 1.5rem; background: var(--ink); color: var(--gold); padding: .3rem .8rem; }
 
+/* --- Reading font ------------------------------------------------------------
+   In the pixel font Z looks like 2 and 5 like S, so Baszku words, answers and
+   numbers use the body font. Pixel stays for buttons, labels and headings. */
+.prompt.bz, .intro-card .word, .options .btn, .match-grid .btn, .tile, .hint,
+.feedback .detail b, .drill-detail, .dict-list .bz, .md em, .md code, .md th,
+.unit-titles .bz, .brand-sub, .chip, .rank-badge, .tag, .invite,
+input[type=text], input[type=password], input[type=search], select, textarea {
+  font-family: var(--font-body); font-weight: 700;
+}
+
+/* --- Lesson in progress: only the player ----------------------------------- */
+.in-lesson .topbar, .in-lesson .draft-banner, .in-lesson footer { display: none; }
+.exercise > :nth-last-child(2) { margin-bottom: 1.2rem; }   /* gap above the bottom bar */
+/* With a phone keyboard open the bar would stick on top of the question. */
+.exercise:has(input:focus) > .feedback { position: static; }
+
+/* --- Narrow screens --------------------------------------------------------- */
+.menu-btn, .menu-only, .narrow-only { display: none; }
+
+@media (max-width: 1000px) {   /* header: one row with a drop-down menu */
+  .topbar { padding: 2px .75rem; gap: .5rem; overflow: visible; }
+  .topbar::after, .brand-sub, .brand br, .chip-name { display: none; }
+  .brand img { width: 34px; height: 34px; }
+  .menu-btn {
+    display: grid; place-items: center; width: 44px; height: 42px; padding: 0;
+    font-size: 1.5rem; line-height: 1; color: var(--gold);
+    background: var(--ink); border: 2px solid var(--gold); cursor: pointer;
+  }
+  .menu-only { display: block; }
+  .nav { display: none; }
+  .menu-open .nav {
+    display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+    position: absolute; right: 0; top: 100%; width: min(260px, 100%); z-index: 2;
+    background: var(--red); border: 4px solid var(--ink); border-top: 0;
+    box-shadow: 0 6px 0 rgba(0,0,0,.35);
+  }
+  .menu-open .nav a { padding: .7rem 1rem; font-size: 1.1rem; }
+}
+
 @media (max-width: 720px) {
-  .topbar { flex-wrap: wrap; }
-  .topbar::after { display: none; }
-  .brand-sub { display: none; }
-  .nav { order: 3; width: 100%; }
-  .chips { margin-left: auto; }
+  .signed-in .brand-title, .wide-only { display: none; }
+  .narrow-only { display: flex; }
+  main { margin-top: 1rem; padding: 0 .75rem; }
+  .draft-banner { padding: 3px 0; }
+  .draft-banner > span { font-size: .85rem; padding: 0; }
+  .panel { padding: 1rem; }
+  .poster-body { padding: .9rem 1rem; }
+  .poster-head { flex-wrap: wrap; gap: .5rem .8rem; padding: .7rem 1rem; }
+  .poster-head h2 { min-width: 0; overflow-wrap: anywhere; }
+  .unit-head { flex-wrap: nowrap; }
+  .unit-titles { min-width: 0; }
+
+  .player-top { margin-bottom: .8rem; }
+  .feedback { margin: 1rem -1rem -1rem; padding: .8rem 1rem; }
+  .feedback .detail { flex-basis: 100%; }
+  .feedback .detail:empty { display: none; }
+  .feedback .btn { width: 100%; }
+
+  .dict-controls { grid-template-columns: 1fr; }
   .dict-list li { grid-template-columns: 1fr; }
   .node:nth-child(even) { transform: none; }
   .unit-num { width: 56px; height: 56px; font-size: 2rem; }
+
+  .md table { display: block; overflow-x: auto; }   /* wide tables scroll sideways */
+
+  .board td { overflow-wrap: anywhere; }
+  .board .xp { white-space: nowrap; overflow-wrap: normal; text-align: right; }
+  .board th:last-child { text-align: right; }
+  .board .row { margin-top: .3rem; }
+
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; }
+  .admin-table thead, .admin-table td:empty { display: none; }
+  .admin-table tr { border: 3px solid var(--ink); padding: .5rem .7rem; margin-bottom: .8rem; }
+  .admin-table td { border: 0; padding: .2rem 0; overflow-wrap: anywhere; }
+  .admin-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
 }

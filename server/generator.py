@@ -69,11 +69,14 @@ def _clean_tokens(text: str) -> list[str]:
 
 class Builder:
     def __init__(self, content, rng: random.Random | None = None,
-                 pool_ids: list[str] | None = None):
+                 pool_ids: list[str] | None = None, taught_ids: list[str] | None = None):
         self.c = content
         self.rng = rng or random.Random()
         # Words learners have met in the course so far: preferred distractors.
         self.pool = [e for e in (content.word(i) for i in (pool_ids or [])) if e]
+        # Words a sentence may give credit for (default: the pool).
+        self.taught = {content.resolve(i) for i in taught_ids} if taught_ids is not None \
+            else {e["id"] for e in self.pool}
 
     # --- helpers ---------------------------------------------------------
 
@@ -135,15 +138,27 @@ class Builder:
                 "audio": self.c.audio_url(e["bz"]),
                 "_accept": gloss_answers(e), "words": [e["id"]]}
 
-    def match(self, entries: list[dict]) -> dict:
-        pairs = [[e["bz"], short_en(e)] for e in entries[:5]]
-        return {"type": "match", "instruction": "Match the pairs", "pairs": pairs,
-                "words": [e["id"] for e in entries[:5]]}
+    def match(self, entries: list[dict]) -> dict | None:
+        """Up to 5 pairs, never with two identical tiles (he = "what" and
+        he = "to" cannot be told apart). None if fewer than 4 are left."""
+        chosen, seen_bz, seen_en = [], set(), set()
+        for e in entries:
+            bz, en = e["bz"].lower(), short_en(e).lower()
+            if bz not in seen_bz and en not in seen_en:
+                chosen.append(e)
+                seen_bz.add(bz)
+                seen_en.add(en)
+        chosen = chosen[:5]
+        if len(chosen) < 4:
+            return None
+        return {"type": "match", "instruction": "Match the pairs",
+                "pairs": [[e["bz"], short_en(e)] for e in chosen],
+                "words": [e["id"] for e in chosen]}
 
     # --- sentence exercises ----------------------------------------------
 
     def _sentence_words(self, s: dict) -> list[str]:
-        return self.c.analyzer.lemma_ids(s["bz"])
+        return self.c.analyzer.lemma_ids(s["bz"], self.taught)
 
     def _bz_tile_distractors(self, s: dict, others: list[dict], n: int = 3) -> list[str]:
         tokens = [t.lower() for t in _clean_tokens(s["bz"])]
@@ -288,8 +303,9 @@ class Builder:
         for e in new:
             head += [self.intro(e), self.choice_to_en(e)]
         rest = []
-        if len(entries) >= 4:
-            rest.append(self.match(self.rng.sample(entries, min(5, len(entries)))))
+        match = self.match(self.rng.sample(entries, len(entries)))
+        if match:
+            rest.append(match)
         for e in entries:
             pick = self.rng.choice(["choice_to_bz", "type_bz", "type_en"] if not first_time
                                    else ["choice_to_bz", "choice_to_bz", "type_bz"])
@@ -316,8 +332,9 @@ class Builder:
     def practice(self, word_ids: list[str], sentences: list[dict]) -> list[dict]:
         entries = [e for e in (self.c.word(w) for w in word_ids[:PRACTICE_WORDS]) if e]
         out = []
-        if len(entries) >= 4:
-            out.append(self.match(entries[:5]))
+        match = self.match(entries)
+        if match:
+            out.append(match)
         for e in entries:
             out.append(getattr(self, self.rng.choice(["choice_to_bz", "choice_to_en",
                                                       "type_bz", "type_en"]))(e))

@@ -29,6 +29,7 @@ export function runSession(view, session, { onExit, onFinished }) {
   }
 
   function onKey(e) {
+    if (!panel.isConnected) return document.removeEventListener("keydown", onKey);   // left with the Back button
     if (!current || e.target.closest("textarea")) return;
     if (e.key === "Enter") {
       e.preventDefault();
@@ -39,7 +40,11 @@ export function runSession(view, session, { onExit, onFinished }) {
     }
   }
   document.addEventListener("keydown", onKey);
-  function cleanup() { document.removeEventListener("keydown", onKey); }
+  document.body.classList.add("in-lesson");   // hides the header and banner
+  function cleanup() {
+    document.removeEventListener("keydown", onKey);
+    document.body.classList.remove("in-lesson");
+  }
 
   function progress() {
     bar.style.width = `${Math.round((solved.size / exercises.length) * 100)}%`;

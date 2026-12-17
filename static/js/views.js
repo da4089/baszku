@@ -158,13 +158,17 @@ export async function leagueView() {
         : down ? `no XP earned, so you dropped to ${L.ranks[lw.new_rank].en}.`
         : `you held your rank with ${lw.xp} XP.`);
   }
+  // Rank and streak have their own columns, or sit under the name on phones.
+  const rank = (s) => h("span", { class: "rank-badge" }, L.ranks[Math.min(s.rank, L.ranks.length - 1)].en);
+  const streak = (s) => h("span", { class: `row streak ${s.streak ? "" : "cold"}` }, icon("flame", "streak"), s.streak);
   const rows = L.standings.map((s, i) => h("tr", {
     class: [s.username === L.me ? "me" : "", s.xp_week > 0 && i < promote ? "promote" : ""].join(" ") },
     h("td", { class: "pos" }, s.xp_week > 0 ? i + 1 : "–"),
-    h("td", {}, h("a", { href: `#/u/${encodeURIComponent(s.username)}` }, s.display_name)),
-    h("td", {}, h("span", { class: "rank-badge" }, L.ranks[Math.min(s.rank, L.ranks.length - 1)].en)),
-    h("td", {}, h("span", { class: "row" }, icon("flame"), s.streak)),
-    h("td", {}, h("b", {}, s.xp_week), " XP")));
+    h("td", {}, h("a", { href: `#/u/${encodeURIComponent(s.username)}` }, s.display_name),
+      h("div", { class: "row narrow-only" }, rank(s), streak(s))),
+    h("td", { class: "wide-only" }, rank(s)),
+    h("td", { class: "wide-only" }, streak(s)),
+    h("td", { class: "xp" }, h("b", {}, s.xp_week), " XP")));
   return h("div", {},
     last,
     h("section", { class: "poster" },
@@ -173,7 +177,7 @@ export async function leagueView() {
       h("div", { class: "poster-body" },
         h("p", {}, "Everyone competes on one board each week. The top third (gold) move up a rank; anyone who earns no XP drops one."),
         h("table", { class: "board" },
-          h("thead", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Comrade"), h("th", {}, "Rank"), h("th", {}, "Streak"), h("th", {}, "This week"))),
+          h("thead", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Comrade"), h("th", { class: "wide-only" }, "Rank"), h("th", { class: "wide-only" }, "Streak"), h("th", {}, "This week"))),
           h("tbody", {}, rows)),
         h("div", { class: "ranks" }, L.ranks.map((r, i) => h("span", { class: "rank-badge", title: r.en }, `${i + 1}. ${r.bz} · ${r.en}`))))));
 }
@@ -274,9 +278,9 @@ export async function adminView() {
           h("thead", {}, h("tr", {}, ["User", "Joined", "Last active", "XP", "Flags", ""].map((t) => h("th", {}, t)))),
           h("tbody", {}, A.users.map((u) => h("tr", {},
             h("td", {}, h("a", { href: `#/u/${encodeURIComponent(u.username)}` }, u.display_name), h("div", { class: "muted" }, u.username)),
-            h("td", {}, u.created_at.slice(0, 10)),
-            h("td", {}, u.last_active_day || "–"),
-            h("td", {}, u.xp_total),
+            h("td", { dataset: { label: "Joined" } }, u.created_at.slice(0, 10)),
+            h("td", { dataset: { label: "Last active" } }, u.last_active_day || "–"),
+            h("td", { dataset: { label: "XP" } }, u.xp_total),
             h("td", {}, u.is_admin ? h("span", { class: "tag tag-red" }, "admin") : null, " ", u.unlock_all ? h("span", { class: "tag" }, "all unlocked") : null),
             h("td", {}, h("div", { class: "row" },
               h("button", { class: "btn btn-small", onclick: () => act(u, "toggle_unlock") }, u.unlock_all ? "Relock" : "Unlock all"),

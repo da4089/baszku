@@ -120,6 +120,12 @@ def make_app(db_path=None, store: ContentStore | None = None, secure_cookies: bo
         return {r["lesson_id"]: r for r in conn().execute(
             "SELECT * FROM lesson_progress WHERE user_id = ?", (user_id,))}
 
+    def taught_words(done) -> set[str]:
+        """Ids of the words taught by the given lessons."""
+        c = store.get()
+        return {c.resolve(w) for lid in done if lid in c.lessons
+                for w in c.lessons[lid].get("words", [])}
+
     def lesson_states(user) -> dict[str, str]:
         content = store.get()
         done = completed_lessons(user["id"])
@@ -283,10 +289,12 @@ def make_app(db_path=None, store: ContentStore | None = None, secure_cookies: bo
         user = need_user()
         c = store.get()
         strengths = progress.word_strengths(conn(), user["id"])
-        taught = set(course_pool(c))
+        taught = {c.resolve(w) for w in course_pool(c)}
+        learned = taught_words(completed_lessons(user["id"]))
         entries = [{"id": e["id"], "bz": e["bz"], "en": e["en_text"], "pos": e["pos"],
                     "info": e.get("info", ""), "flags": e.get("flags", []),
-                    "s": strengths.get(e["id"]), "t": e["id"] in taught,
+                    "s": strengths.get(e["id"]) if e["id"] in learned else None,
+                    "t": e["id"] in taught,
                     "audio": c.audio_url(e["bz"])} for e in c.entries]
         return {"version": c.lexicon_version, "entries": entries, "names": c.names}
 
@@ -322,13 +330,14 @@ def make_app(db_path=None, store: ContentStore | None = None, secure_cookies: bo
     def start_practice():
         user = need_user()
         c = store.get()
-        words = progress.due_words(conn(), user["id"])
+        done = completed_lessons(user["id"])
+        taught = taught_words(done)
+        words = progress.due_words(conn(), user["id"], taught)
         if not words:
             fail(400, "Finish a lesson first: practice reviews words you have learned.")
-        done = completed_lessons(user["id"])
         sentences = [s for lid in c.lesson_order if lid in done
                      for s in c.lessons[lid].get("sentences", [])]
-        exercises = Builder(c, random.Random(), course_pool(c)).practice(words, sentences)
+        exercises = Builder(c, random.Random(), course_pool(c), taught).practice(words, sentences)
         payload = start_session(user, "practice", None, exercises)
         payload["title"] = "Practice"
         return payload
@@ -436,8 +445,7 @@ def make_app(db_path=None, store: ContentStore | None = None, secure_cookies: bo
             history.append({"day": day.isoformat(), "xp": r[0] if r else 0})
         rank_list = ranks()
         r = min(u["rank"], len(rank_list) - 1)
-        words = conn().execute("SELECT COUNT(*) FROM word_progress WHERE user_id = ? "
-                               "AND strength > 0", (u["id"],)).fetchone()[0]
+        words = len(progress.known_words(conn(), u["id"]) & taught_words(done))
         return {"username": u["username"], "display_name": u["display_name"],
                 "joined": u["created_at"][:10], "xp_total": u["xp_total"],
                 "streak": progress.current_streak(u)["days"], "streak_best": u["streak_best"],

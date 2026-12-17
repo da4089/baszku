@@ -10,3 +10,5 @@ REVISION
 *.db
 *.db-wal
 *.db-shm
+tmp/
+*~

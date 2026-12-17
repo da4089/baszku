@@ -220,3 +220,25 @@ def test_streak_freeze():
     three_days = Row(streak=5, last_active_day=(today - dt.timedelta(days=3)).isoformat(),
                      last_freeze_day=None)
     assert progress.current_streak(three_days)["days"] == 0
+
+
+def test_practice_skips_words_never_taught(env):
+    """Old progress rows for words credited by mistake are ignored."""
+    app, _, path = env
+    app.config["test.db"] = path
+    c, _, _ = register(app, "ana")
+    play(c, "u01l1")
+    before = c.get("/api/users/ana")[1]["words_known"]
+    conn = db.connect(path)
+    for w in ("ta.adj", "he.part"):
+        conn.execute("INSERT INTO word_progress (user_id, word_id, strength, due) "
+                     "VALUES (1, ?, 1, '2000-01-01')", (w,))
+    conn.commit()
+    s = c.post("/api/practice/start")[1]
+    row = conn.execute("SELECT exercises FROM lesson_sessions WHERE id = ?",
+                       (s["session"],)).fetchone()
+    used = {w for ex in json.loads(row[0]) for w in ex["words"]}
+    assert used and not used & {"ta.adj", "he.part"}
+    assert c.get("/api/users/ana")[1]["words_known"] == before
+    entry = next(e for e in c.get("/api/lexicon")[1]["entries"] if e["id"] == "ta.adj")
+    assert entry["s"] is None
